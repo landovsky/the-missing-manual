@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///Users/tomas/Downloads/pitch-cz_4.html -->
+<html lang="cs"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chybějící Manuál — Hackathon Pitch</title>
+<link href="./Chybějící Manuál — Hackathon Pitch - v5_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --fg: #1a1a1a;
+    --bg: #f5f0e8;
+    --accent: #c44b2b;
+    --accent-light: #e8734f;
+    --muted: #8a8275;
+    --card-bg: #ece6da;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--fg);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .slide h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5.5vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4em;
+  }
+
+  .slide h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3.5vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5em;
+  }
+
+  .slide p, .slide li {
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    line-height: 1.65;
+    color: #3a3a3a;
+    max-width: 56ch;
+  }
+
+  .slide p + p { margin-top: 0.8em; }
+
+  .accent { color: var(--accent); }
+  .muted { color: var(--muted); font-size: 0.85em; }
+
+  .tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0.35em 1em;
+    border-radius: 2px;
+    margin-bottom: 1.2em;
+  }
+
+  /* SLIDE TITLE */
+  .slide-title {
+    align-items: center;
+    text-align: center;
+    gap: 0.5em;
+  }
+  .slide-title h1 {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    max-width: 16ch;
+  }
+  .slide-title .subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 44ch;
+  }
+  .slide-title .context {
+    margin-top: 2em;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .divider {
+    width: 3em;
+    height: 3px;
+    background: var(--accent);
+    margin: 1em 0;
+  }
+
+  /* Two column */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    margin-top: 1.5em;
+  }
+
+  .col-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 2em;
+  }
+
+  .col-card h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    margin-bottom: 0.5em;
+  }
+
+  .col-card p {
+    font-size: 1rem !important;
+  }
+
+  /* Gap visual */
+  .gap-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2vw;
+    margin: 2em 0;
+  }
+
+  .gap-box {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.8em 2.2em;
+    text-align: center;
+    min-width: 13em;
+  }
+
+  .gap-box .emoji { font-size: 2.5rem; margin-bottom: 0.3em; }
+  .gap-box .label {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+  }
+  .gap-box .desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.3em;
+  }
+
+  .gap-arrow {
+    font-size: 2.5rem;
+    color: var(--accent);
+    position: relative;
+  }
+  .gap-arrow::after {
+    content: '⚡';
+    position: absolute;
+    top: -1.5em;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+  }
+
+  /* Question list */
+  .question-list {
+    list-style: none;
+    margin-top: 1em;
+  }
+  .question-list li {
+    padding: 0.6em 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    align-items: baseline;
+    gap: 0.6em;
+  }
+  .question-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Stat cards */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5em;
+    margin-top: 1.5em;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.5em;
+    text-align: center;
+  }
+
+  .stat-card .num {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-card .stat-label {
+    font-size: 0.9rem;
+    color: #3a3a3a;
+    margin-top: 0.4em;
+    line-height: 1.4;
+  }
+
+  .stat-card .stat-source {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.4em;
+  }
+
+  /* Big number */
+  .big-num {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 10vw, 9rem);
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.15em;
+  }
+
+  /* CTA grid */
+  .cta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5em;
+    margin-top: 1.5em;
+  }
+  .cta-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.5em;
+  }
+  .cta-card .num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--accent);
+  }
+  .cta-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0.3em 0;
+  }
+  .cta-card p {
+    font-size: 0.85rem !important;
+    color: var(--muted);
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    bottom: 2vh;
+    right: 4vw;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    z-index: 100;
+  }
+
+  .nav button {
+    background: var(--fg);
+    color: var(--bg);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s;
+  }
+  .nav button:hover { transform: scale(1.1); }
+  .nav button:disabled { opacity: 0.25; cursor: default; transform: none; }
+
+  .nav .counter {
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-width: 3em;
+    text-align: center;
+  }
+
+  /* Progress bar */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+    z-index: 100;
+  }
+
+  /* Animations */
+  .slide.active .animate-in {
+    animation: fadeUp 0.6s ease both;
+  }
+  .slide.active .delay-1 { animation-delay: 0.15s; }
+  .slide.active .delay-2 { animation-delay: 0.3s; }
+  .slide.active .delay-3 { animation-delay: 0.45s; }
+  .slide.active .delay-4 { animation-delay: 0.6s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Ribbon */
+  .ribbon {
+    position: absolute;
+    top: 28px;
+    right: -42px;
+    background: var(--accent);
+    color: white;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 0.5em 3.5em;
+    transform: rotate(42deg);
+    transform-origin: center;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  /* Stat grid 4 cols for new slide */
+  .stat-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2em;
+    margin-top: 1.5em;
+  }
+
+  .stat-grid-4 .stat-card {
+    padding: 1.2em;
+  }
+
+  .stat-grid-4 .stat-card .num {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  }
+
+  @media (max-width: 768px) {
+    .two-col, .cta-grid, .stat-grid, .stat-grid-4 { grid-template-columns: 1fr; }
+    .gap-visual { flex-direction: column; }
+    .slide { padding: 4vh 6vw; }
+    .ribbon { font-size: 0.55rem; top: 20px; right: -48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" style="width: 0%;"></div>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 0: Title -->
+  <div class="slide slide-title active" data-slide="0" style="overflow:hidden">
+    <div class="ribbon animate-in" style="
+    rotate: 30deg;
+    width: 337px;
+    padding-left: 95px;
+    position: absolute;
+    top: 43px;
+    right: -37px;
+    font-size: 16px;
+">Leader Wanted</div>
+    <div class="tag animate-in">Hackathon — Návrh projektu</div>
+    <h1 class="animate-in delay-1">Chybějící <span class="accent">Manuál</span></h1>
+    <p class="subtitle animate-in delay-2">Jak překlenout propast mezi těmi, kdo AI nástroje tvoří, a těmi, kdo je mají každý den používat.</p>
+    <p class="context animate-in delay-3">Hledám vedoucího týmu &amp; členy týmu</p>
+  </div>
+
+  <!-- SLIDE 1: Problem -->
+  <div class="slide" data-slide="1">
+    <div class="tag animate-in">Problém</div>
+    <h2 class="animate-in delay-1">Dva odlišné světy</h2>
+    <div class="gap-visual animate-in delay-2">
+      <div class="gap-box">
+        <div class="emoji">🛠️</div>
+        <div class="label">Tvůrce</div>
+        <div class="desc">Tech lead, AI nadšenec<br>Navrhne AI agenta</div>
+      </div>
+      <div class="gap-arrow">→ ? →</div>
+      <div class="gap-box">
+        <div class="emoji">💼</div>
+        <div class="label">Uživatel</div>
+        <div class="desc">Marketing, obchod, provoz<br>Má to denně používat</div>
+      </div>
+    </div>
+    <p class="animate-in delay-3">Firmy dnes staví AI agenty — marketingové asistenty, obchodní copiloty, agenty zákaznické podpory — a předají je zaměstnancům se slovy <em>„tady to máš, používej to."</em></p>
+    <p class="animate-in delay-4">Člověk na druhé straně nemá žádný mentální model toho, s čím vlastně pracuje.</p>
+  </div>
+
+  <!-- SLIDE 2: Data — training gap -->
+  <div class="slide" data-slide="2">
+    <div class="tag animate-in">Čísla mluví jasně</div>
+    <h2 class="animate-in delay-1">Nedostatečná <span class="accent">příprava</span> lidí</h2>
+    <div class="stat-grid-4 animate-in delay-2">
+      <div class="stat-card">
+        <div class="num">88 %</div>
+        <div class="stat-label">zaměstnanců AI používá, ale většinou jen na základní úkony</div>
+        <div class="stat-source"><a href="https://www.ey.com/en_gl/newsroom/2025/11/ey-survey-reveals-companies-are-missing-out-on-up-to-40-percent-of-ai-productivity-gains-due-to-gaps-in-talent-strategy" target="_blank" style="color:var(--muted);text-decoration:underline">EY, 2025</a></div>
+      </div>
+      <div class="stat-card">
+        <div class="num">12 %</div>
+        <div class="stat-label">z nich dostává dostatečné školení, aby AI využili naplno</div>
+        <div class="stat-source"><a href="https://www.ey.com/en_gl/newsroom/2025/11/ey-survey-reveals-companies-are-missing-out-on-up-to-40-percent-of-ai-productivity-gains-due-to-gaps-in-talent-strategy" target="_blank" style="color:var(--muted);text-decoration:underline">EY, 2025</a></div>
+      </div>
+      <div class="stat-card">
+        <div class="num">65 %</div>
+        <div class="stat-label">zaměstnanců říká, že chce školení na AI dovednosti</div>
+        <div class="stat-source"><a href="https://www.cornerstoneondemand.com/company/news-room/press-releases/hidden-ai-lack-of-training-keeps-ai-use-in-the-shadows-despite-ai-usage-encouragement-from-employers/" target="_blank" style="color:var(--muted);text-decoration:underline">Cornerstone, 2025</a></div>
+      </div>
+      <div class="stat-card">
+        <div class="num">95 %</div>
+        <div class="stat-label">firemních AI pilotů nedosáhne měřitelného dopadu na výnosy</div>
+        <div class="stat-source"><a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/" target="_blank" style="color:var(--muted);text-decoration:underline">MIT NANDA, 2025</a></div>
+      </div>
+    </div>
+    <p class="animate-in delay-3" style="margin-top:1.5em">Problém není v technologii. Lidé AI chtějí používat, ale nedostávají potřebné znalosti a mentální modely k tomu, aby s ní mohli efektivně pracovat.</p>
+  </div>
+
+  <!-- SLIDE 3: What's Missing -->
+  <div class="slide" data-slide="3">
+    <div class="tag animate-in">Co chybí</div>
+    <h2 class="animate-in delay-1">Nejde o školení na nástroj.<br>Jde o způsob <span class="accent">myšlení.</span></h2>
+    <div class="divider animate-in delay-2"></div>
+    <p class="animate-in delay-2">Uživatel se nepotřebuje učit jak lépe promptovat. Potřebuje porozumět zásadně jiným věcem:</p>
+    <ul class="question-list animate-in delay-3">
+      <li><strong>Identita:</strong> Co tohoto agenta formuje? Jakou „osobnost" dostal a proč?</li>
+      <li><strong>Chování:</strong> Co řídí jeho odpovědi? Jaké instrukce dostal? S jakými daty pracuje?</li>
+      <li><strong>Důvěra:</strong> Kdy se na něj mohu spolehnout? Kdy radši ověřit?</li>
+      <li><strong>Rizika:</strong> Co se může pokazit? Kde jsou limity jeho výstupů?</li>
+      <li><strong>Spolupráce:</strong> Jak s ním pracovat společně, ne jen „do něj psát"?</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 4: Training effect -->
+  <div class="slide" data-slide="4">
+    <div class="tag animate-in">Důkaz, že to funguje</div>
+    <h2 class="animate-in delay-1">Stačí <span class="accent">5 hodin</span></h2>
+    <div class="divider animate-in delay-2"></div>
+    <div class="two-col animate-in delay-2">
+      <div class="col-card">
+        <h3>Bez školení</h3>
+        <p>Jen <strong>36 %</strong> zaměstnanců cítí, že jsou dostatečně připraveni AI používat. Celých <strong>18 %</strong> pravidelných uživatelů AI nedostalo žádné školení vůbec.</p>
+        <p style="margin-top:0.8em;font-size:0.8rem !important;color:var(--muted)"><a href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain" target="_blank" style="color:var(--muted);text-decoration:underline">BCG AI at Work, 2025</a> (10 600 respondentů)</p>
+      </div>
+      <div class="col-card">
+        <h3>Se školením ✓</h3>
+        <p>Zaměstnanci, kteří dostanou alespoň <strong>5 hodin praktického školení</strong> (ideálně prezenčně), mají výrazně vyšší míru pravidelného používání AI. Přístup vedení pak posouvá pozitivní vnímání AI z <strong>15 % na 55 %</strong>.</p>
+        <p style="margin-top:0.8em;font-size:0.8rem !important;color:var(--muted)"><a href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain" target="_blank" style="color:var(--muted);text-decoration:underline">BCG AI at Work, 2025</a></p>
+      </div>
+    </div>
+    <p class="animate-in delay-3" style="margin-top:1.5em">Ale jakých 5 hodin? Co přesně učit? To jsou otázky, na které by se projekt mohl zaměřit.</p>
+  </div>
+
+  <!-- SLIDE 5: Opportunity -->
+  <div class="slide" data-slide="5">
+    <div class="tag animate-in">Příležitost</div>
+    <h2 class="animate-in delay-1">Navrhneme <span class="accent">onboarding</span></h2>
+    <p class="animate-in delay-2">Představte si: jste marketingový manažer. Firma vám právě vytvořila AI obsahového agenta. Jak by měl vypadat váš první týden?</p>
+    <div class="two-col animate-in delay-3">
+      <div class="col-card">
+        <h3>❌ Dnes</h3>
+        <p>Zpráva na Slacku: <em>„Ahoj, připravili jsme ti AI agenta. Tady je odkaz. Kdyby něco, ozvi se."</em></p>
+        <p style="margin-top:0.5em">Výsledek: zmatek, nedůvěra, nepoužívání, nebo naopak nebezpečná slepá důvěra.</p>
+      </div>
+      <div class="col-card">
+        <h3>✅ Co je potřeba</h3>
+        <p>Strukturovaný onboarding, který vybuduje správný <strong>mentální model</strong> — aby člověk pochopil, co ten nástroj je, jak „přemýšlí" a jak s ním pracovat efektivně a bezpečně.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: Hackathon Goal -->
+  <div class="slide" data-slide="6">
+    <div class="tag animate-in">Dnešní výzva</div>
+    <h2 class="animate-in delay-1">Co můžeme vytvořit<br>za jeden den?</h2>
+    <div class="divider animate-in delay-2"></div>
+    <p class="animate-in delay-2">Vyberte si směr (nebo je zkombinujte):</p>
+    <div class="cta-grid animate-in delay-3">
+      <div class="cta-card">
+        <div class="num">A</div>
+        <h4>Framework</h4>
+        <p>Checklist / canvas toho, co by měl každý AI-onboarding pokrýt. Znovupoužitelná šablona pro jakoukoliv firmu.</p>
+      </div>
+      <div class="cta-card">
+        <div class="num">B</div>
+        <h4>Prototyp</h4>
+        <p>Interaktivní onboarding flow pro ukázkového AI agenta — něco, co byste mohli reálně dát novému uživateli.</p>
+      </div>
+      <div class="cta-card">
+        <div class="num">C</div>
+        <h4>Kurz</h4>
+        <p>Krátký modul „AI gramotnost 101" — základní koncepty, které musí pochopit každý netechnický zaměstnanec.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: Who should join -->
+  <div class="slide" data-slide="7">
+    <div class="tag animate-in">Hledám tým</div>
+    <h2 class="animate-in delay-1">Tohle <span class="accent">není</span> programátorský projekt.</h2>
+    <div class="divider animate-in delay-2"></div>
+    <p class="animate-in delay-2">Je to výzva k porozumění lidem a jejich potřebám.</p>
+    <div class="two-col animate-in delay-3">
+      <div class="col-card">
+        <h3>Uplatníte své talenty, pokud</h3>
+        <p>Rádi přemýšlíte nad tím, jak se lidé učí nové věci. Zajímá vás, proč lidé přijímají nebo odmítají změny. Umíte navrhovat srozumitelné zážitky. Máte zkušenost s&nbsp;vysvětlováním složitých věcí jednoduchým jazykem. Zkoušeli jste zavádět nové nástroje do týmu a víte, jak těžké to je.</p>
+      </div>
+      <div class="col-card">
+        <h3>Co si odnesete</h3>
+        <p>Hmatatelný výstup — framework, prototyp nebo kurz — který můžete příští týden reálně použít ve své firmě. Plus hlubší pochopení skutečné výzvy adopce AI.</p>
+      </div>
+    </div>
+    <p class="animate-in delay-4" style="margin-top:1.5em"><strong>Tento projekt navrhuji, ale nevedu ho.</strong> Potřebuje člověka s vášní pro vzdělávání a change management, který se ujme vedení.</p>
+  </div>
+
+  <!-- SLIDE 8: Closing -->
+  <div class="slide slide-title" data-slide="8">
+    <h1 class="animate-in" style="font-size:clamp(2rem,4.5vw,4rem);max-width:22ch">Přestaňme stavět AI nástroje <em class="accent">pro</em> lidi.<br>Začněme připravovat lidi <em class="accent">na</em> AI nástroje.</h1>
+    <div class="divider animate-in delay-1" style="margin:0.8em auto"></div>
+    <p class="subtitle animate-in delay-2">Chybějící Manuál — pojďme na to společně.</p>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button id="prev" onclick="navigate(-1)" aria-label="Předchozí" disabled="">←</button>
+  <span class="counter" id="counter">1 / 9</span>
+  <button id="next" onclick="navigate(1)" aria-label="Další">→</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+
+  function showSlide(n) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[n].classList.add('active');
+    progress.style.width = ((n / (total - 1)) * 100) + '%';
+    counter.textContent = (n + 1) + ' / ' + total;
+    prevBtn.disabled = n === 0;
+    nextBtn.disabled = n === total - 1;
+  }
+
+  function navigate(dir) {
+    const next = current + dir;
+    if (next >= 0 && next < total) {
+      current = next;
+      showSlide(current);
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); navigate(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); navigate(-1); }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+  });
+
+  showSlide(0);
+</script>
+
+
+
+</body></html>
